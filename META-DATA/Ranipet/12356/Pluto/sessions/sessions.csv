@@ -1,0 +1,4 @@
+﻿:Device: PLUTO
+:Location: Ranipet
+SessionNumber,DateTime,TrialNumberDay,TrialNumberSession,TrialType,TrialStartTime,TrialStopTime,TrialRawDataFile,Mechanism,GameName,GameParameter,GameSpeed,AssistMode,DesiredSuccessRate,SuccessRate,CurrentControlBound,NextControlBound,MoveTime
+1,2025-06-28 12:32:01,1,1,SR85PCTRAIN,2025-06-28 12:35:54,2025-06-28 12:36:44,12356,FPS,HAT,,10,AAN,85.000,71.000,0.600,0.680,49.54113

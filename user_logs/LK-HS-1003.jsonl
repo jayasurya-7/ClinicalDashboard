@@ -1,0 +1,2 @@
+{"timestamp": "2025-07-23T06:26:15.380Z", "user_id": "LK-HS-1003", "action": "user Logged on", "data": {"loginID": "LK-HS-1003", "Password": "ludhiana@123", "location": "Ludhiana"}}
+{"timestamp": "2025-07-23T06:26:17.580Z", "user_id": "LK-HS-1003", "action": "CHECKED ON THIS PATIENT DETIALS", "data": {"USER ID": "23456", "DEVICE": "Pluto"}}

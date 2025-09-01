@@ -1,0 +1,3 @@
+Date,name,HospitalNumber,Startdate,end,age,time,WFE,WURD,FPS,HOC,FME1,FME2,TrainingSide,Location,Group
+11-07-2025,no,32904,11-07-2025,10-08-2025,2,36.0,11,11,1,1,1,11,Left,Ranipet,experimental
+11-07-2025,no,32904,11-07-2025,10-08-2025,2,26.0,11,1,11,1,1,1,Left,Ranipet,experimental

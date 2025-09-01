@@ -1,0 +1,4 @@
+﻿:Device: PLUTO
+:Location: Manipal
+SessionNumber,DateTime,TrialNumberDay,TrialNumberSession,TrialType,TrialStartTime,TrialStopTime,TrialRawDataFile,Mechanism,GameName,GameParameter,GameSpeed,AssistMode,DesiredSuccessRate,SuccessRate,CurrentControlBound,NextControlBound,MoveTime
+1,2025-06-28 12:42:27,1,1,SR85PCTRAIN,2025-06-28 12:43:15,2025-06-28 12:44:18,123456m,FPS,HAT,,40,AAN,85.000,100.000,0.600,0.390,60

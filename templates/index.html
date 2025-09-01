@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio-Rehab</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!-- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"> -->
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+  <!-- Login Panel (on top) -->
+<div class="login-background" id="login-containor" style="display: flex;">
+  
+  <h2 class="title">HOMER DASHBOARD</h2>
+  <div class="login-modal-content">
+    <h3 class="card-title">LOGIN</h3>
+    <div class="form-row-l floating-label">
+  <input type="text" id="loginId" class="form-input-l" placeholder="" required>
+  <label for="loginId">Login ID</label>
+</div>
+
+<div class="form-row-l floating-label">
+  <input type="password" id="Password" class="form-input-l" placeholder=" " required>
+  <label for="Password">Password</label>
+</div>
+
+    <div class="form-row-l">
+      <button id="loginbtn" class="btn-login">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard content -->
+<div id="dashboard-content" style="display: none;">
+   <div class="bodyContainer">
+    
+
+    <div class="appHeader">
+      <div class="header">
+        <h1>HOMER</h1>
+      </div>
+      <div class="pluto" device-name="PLUTO">
+        PLUTO
+      </div>
+      <div class="mars" device-name="MARS">
+        MARS
+      </div>
+    </div>
+    <div class="mainContainer">
+      <div class="sideBar">
+        <div class="registerSection">
+          <button class="registerBtn">
+            <span>➕</span> Register User
+          </button>
+        </div>
+        <!-- <div class="searchBoxContainer">
+          <div class="searchBox">
+          </div> -->
+          <div class="suggestionBox">
+            <div id="suggestions"></div>
+          </div>
+        <!-- </div> -->
+      </div>
+      <div id="modal-register" class="modal-overlay hidden">
+        <div class="modal-content-register">
+          <span class="close-btn">×</span>
+          <h3>Register New User</h3>
+          <!-- Scrollable form body -->
+            <div class="modal-body">
+              <!-- all form elements go inside here -->
+              <!-- <div class="form-group-r">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username" />
+              </div> -->
+              <div class = "form1">
+                <div class="form-group-r">
+                  <label for="hospitalId">Hospital ID</label>
+                  <input type="text" id="hospitalId" placeholder="Enter hospital ID" />
+                </div>
+
+                <div class="form-group-r two-col">
+                  <div>
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate" />
+                  </div>
+                  <div>
+                    <label for="endDate">End Date</label>
+                    <input type="date" id="endDate" />
+                  </div>
+                </div>
+
+                <div class="form-group-r">
+                  <label for="age">Age</label>
+                  <input type="number" id="age" placeholder="Enter age" />
+                </div>
+
+                <div class="form-group-r">
+                  <label for="location">Location</label>
+                  <input type = "text" id = "location"/>
+              
+                </div>
+                <div class="form-group-r">
+                  <label for="groupSelect">Group</label>
+                  <select id="groupSelect" ">
+                    <option value="">Select Group</option>
+                    <option value="experimental">Experimental</option>
+                    <option value="Controller">Control</option>
+                  </select>
+                </div>
+                
+              </div>
+              <button class="create hidden" >create</button>
+              <div class = "form2 hidden">
+                <button class="back" >Back</button> 
+                <div id = "trainingSideselect" class="form-group-r">
+                  <label for="trainingSide">Training Side</label>
+                  <select id="trainingSide">
+                    <option value="">Select Training Side</option>
+                    <option value="Left">Left</option>
+                    <option value="Right">Right</option>
+                  </select>
+                </div>
+
+                <!-- <div id="deviceSection" class="form-group-r">
+                  <label for="selectDevice">Device</label>
+                  <select id="selectDevice">
+                    <option value="">Select Device</option>
+                    <option value="Pluto">Pluto</option>
+                    <option value="Mars">Mars</option>
+                  </select>
+                </div> -->
+
+                <div id="plutoMechanisms">
+                  <h4>Prescribed Time for Each Mechanism</h4>
+                  <div id="plutoInputs" class="dynamic-inputs"></div>
+                </div>
+
+                <div id="marsMovements">
+                  <h4>Prescribed Time for Each Movement</h4>
+                  <div id="marsInputs" class="dynamic-inputs"></div>
+                </div>
+                
+                <!-- <button class="submit-register" >Submit</button>  -->
+              </div>
+              <button class="submit-register hidden" >Submit</button>
+            </div>
+         </div>
+       </div>
+
+      <div id="warningModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <p id="warningText"></p>
+            <button id="confirmEdit">YES</button>
+            <button id="cancelEdit">NO</button>
+        </div>
+    </div>
+    
+      <div class="DashContainer">
+        <!-- Card-style container -->
+         
+       <!-- <div id = "statusmessage"></div> -->
+        <div class="container">
+        
+          
+          <div class="config-container">
+            <div id="homerUserDetails" style="display: none;"></div>
+            <div id="editableFieldsContainer" style="display: none;"></div>
+         </div>
+         <div id="detailsForm" style="display: none;" class="card">
+          <h3 class="card-title">Hospital Details</h3>
+          <form class="card-form">
+          
+              <div class="flexbox">
+                
+            <div class="form-row">
+              <div class="leftalign">
+                <div class="form-group">
+                <label for="totalDays">Total Days:</label><input type="text" id="totalDays" readonly>
+              </div>
+
+              <div class="form-group">
+                <label for="usageDays">Usage Days:</label>
+                <input type="text" id="usageDays" readonly>
+              </div>
+
+              <div class="form-group">
+                <label for="totalusageDays">Total Usage Days:</label>
+                <input type="text" id="totalusageDays" readonly>
+              </div>
+              </div>
+              <!-- Pie Chart container -->
+
+
+            </div>
+            <div class="form-row">
+              <label for="PLUTO" id = "device">PLUTO</label>
+              <canvas id="usageChart"></canvas>
+            </div>
+              </div>
+            
+          </form>
+         </div>
+
+         <div class="acti-container">
+          <div id="actigraph" style="display:none;">
+            <h2 class="form-heading">⌚ ActiGraph Wearable Device</h2>
+            <div class="form-group">
+              <label id = "lefthand">Left hand:</label>
+              <br>
+              <br>
+              
+              <label id = "last-modified-label-left"></label>
+              <br>
+              <br>
+              <br>
+            </div>
+            <div class="form-group">
+              <label id = "righthand">Right hand:</label>
+              <br>
+               <br>
+              
+              </div>
+              <label id = "last-modified-label-right"></label>
+              <br>
+              <br>
+              <br>
+              </div>
+          </div>
+              
+            </div>
+             <div class="chartContainer" >
+          <div class="overallCharts">
+            <div class="deviceChart" style="display: none">
+              <canvas id="devChart"></canvas>
+            </div>
+            <div class="mechChart" style="display: none">
+              <canvas id="mechChartID">
+  
+              </canvas>
+            </div>
+
+          </div>
+         
+          <div class="sessionMech">
+            <div id="session-charts-container" style="display: none; flex-wrap: wrap; gap: 20px;"></div>
+          </div>
+        </div>
+        </div>
+       
+
+
+      </div>
+    </div>
+  </div>
+  <!-- Everything from your screenshot goes here -->
+</div>
+
+ 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"
+    integrity="sha512-JPcRR8yFa8mmCsfrw4TNte1ZvF1e3+1SdGMslZvmrzDYxS69J7J49vkFL8u6u8PlPJK+H3voElBtUCzaXj+6ig=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script type="module" src="{{ url_for('static', filename='script.js') }}"></script>
+  
+ 
+</body>
+
+</html>
+

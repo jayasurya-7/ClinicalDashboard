@@ -1,0 +1,6 @@
+Date,HospitalID,Name,Status,ConfigWFE,ConfigWURD,ConfigFPS,ConfigHOC,ConfigFME1,ConfigFME2,UsedWFE,UsedWURD,UsedFPS,UsedHOC,UsedFME1,UsedFME2
+09-07-2025,12345,JS,InComplete,19.0,10.0,10.0,10.0,10.0,10.0,0,0,0,0,0,0
+09-07-2025,12356,TEST,InComplete,11.0,11.0,12.0,11.0,11.0,11.0,0,0,0,0,0,0
+09-07-2025,3006t1,test30,InComplete,11.0,11.0,11.0,11.0,11.0,11.0,0,0,0,0,0,0
+09-07-2025,AH07845,NATARAJAN,InComplete,10.0,10.0,10.0,10.0,10.0,10.0,0,0,0,0,0,0
+09-07-2025,pl-1-test,pluto-1,InComplete,11.0,11.0,11.0,11.0,11.0,1.0,0,0,0,0,0,0
